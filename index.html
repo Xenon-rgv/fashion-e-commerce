@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="32*32"  href="outfit2.jpg">
+  <title>Grand imperial Modern Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .drawer-open { transform: translateX(0) !important; }
+    .drawer { transform: translateX(100%); transition: transform 300ms ease; }
+    .fade-in { animation: fadeIn 220ms ease both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 via-blue-100 to-blue-500 text-gray-900">
+
+    <header class="sticky top-0 z-40">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between bg-white/80 backdrop-blur rounded-b-lg shadow">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-gradient-to-r from-emerald-600 to-green-500 rounded-full flex items-center justify-center text-white font-bold"><img src="outfit2.jpg" alt="Logo" class="w-full h-full object-cover rounded-full"></div>
+                <div>
+                    <h1 class="text-lg font-semibold">Grand imperial couture</h1>
+                    <p class="text-xs text-gray-500 -mt-1">custom-made • Kaftan • Senator • Agbada </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button id="cartToggle" aria-label="Open cart" class="relative p-2 rounded-md hover:bg-gray-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 6m5-6v6m4-6v6m1 0h-6" />
+                    </svg>
+                    <span id="cartCount" class="absolute -top-1 -right-1 bg-emerald-600 text-white text-xs rounded-full px-1.5">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="relative">
+        <img src="img.jpeg" alt="Hero" class="w-full h-[520px] object-cover object-center" />
+        <div class="absolute inset-0 bg-black/40 flex items-center">
+            <div class="max-w-6xl mx-auto px-6 text-white">
+                <h2 class="text-4xl md:text-5xl font-extrabold drop-shadow">Redefining Nigerian Male Elegance</h2>
+                <p class="mt-3 text-lg text-white/90 max-w-2xl">Traditional craft meets modern tailoring Kaftan, Senator & Agbada, sewn with care in Grand imperial couture.</p>
+                <div class="mt-6 flex gap-3">
+                    <a href="#trending" class="inline-block px-5 py-3 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 text-white font-medium shadow hover:opacity-95">Explore Trending</a>
+                    <a href="#normal" class="inline-block px-5 py-3 rounded-full bg-white/90 text-black font-medium shadow hover:opacity-95">Browse More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+
+        <section id="trending" class="mb-16">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold">🔥 Trending Styles</h3>
+                <p class="text-sm text-gray-500">Top picks this month</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">  
+                <template id="product-card-template">
+                    <article class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+                        <img class="w-full h-72 object-cover" src="outfit1.jpg" alt="">
+                        <div class="p-5">
+                            <h4 class="font-semibold text-lg">Product</h4>
+                            <p class="text-gray-500 mt-1 price">₦0</p>
+                            <div class="mt-4 flex gap-3">
+                                <button class="addBtn flex-1 py-2 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 text-white text-sm">Add to cart</button>
+                                <button class="viewBtn px-3 py-2 rounded-md border text-sm">View</button>
+                            </div>
+                        </div>
+                    </article>
+                </template>
+            </div>
+        </section>
+
+        <section id="normal" class="mb-16">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold">More Styles</h3>
+                <p class="text-sm text-gray-500">6 popular options</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="normal-grid">
+            </div>
+        </section>
+
+        <section class="grid md:grid-cols-2 gap-10 items-start mb-16">
+            <div class="bg-gradient-to-tr from-white to-green-50 p-8 rounded-2xl shadow">
+                <h3 class="text-2xl font-bold mb-3">About Grand imperial couture Fashion</h3>
+                <p class="text-gray-700 leading-relaxed mb-4">We’re a small atelier in Abraka focused on premium men's Nigerian wears. Each garment is tailored to fit and styled to last. We source quality fabric and deliver personalized fittings.</p>
+                <ul class="text-sm text-gray-600 space-y-2">
+                    <li>• Bespoke tailoring & ready-made</li>
+                    <li>• In-person fittings in Abraka</li>
+                    <li>• Quick communication via WhatsApp</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-2xl font-bold mb-4">Customer Reviews</h4>
+                <div class="space-y-4">
+                    <blockquote class="bg-white p-4 rounded-lg shadow">“Perfect fit and excellent finish. Highly recommend.”<div class="mt-2 font-semibold text-sm"> Emeka</div></blockquote>
+                    <blockquote class="bg-white p-4 rounded-lg shadow">“Quality fabric and fast response on WhatsApp.”<div class="mt-2 font-semibold text-sm"> Chinedu</div></blockquote>
+                    <blockquote class="bg-white p-4 rounded-lg shadow">“I wore the Agbada to a wedding  got many compliments.”<div class="mt-2 font-semibold text-sm">Kelvin</div></blockquote>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid md:grid-cols-2 gap-8 items-start mb-20">
+            <div class="rounded-lg overflow-hidden shadow">
+                <iframe src="https://www.google.com/maps?q=Abraka,+Nigeria&output=embed" class="w-full h-80 border-0" loading="lazy"></iframe>
+            </div>
+            <div class="p-6 bg-white rounded-2xl shadow">
+                <h4 class="text-xl font-bold mb-2">Visit Us</h4>
+                <p class="text-gray-700 mb-4">Come by our workshop to feel fabrics and try fits. We love meeting customers.</p>
+                <p class="font-semibold">Phone: <a href="tel:+2348100810030" class="text-emerald-600">+234 810 081 0030</a></p>
+                <p class="font-semibold mt-2">Email: <a href="favourenughwure@gmail.com" class="text-emerald-600">favourenughwure@gmail.com</a></p>
+                <div class="mt-6">
+                    <a id="waContact" href="https://wa.me/2348100810030" target="_blank" class="inline-block px-4 py-2 rouded-full bg-gradient-to-r from-green-600 to-emerald-500 text-white">Message on WhatsApp</a>
+                </div>
+            </div>
+        </section>
+n
+    </main>
+
+    <footer class="py-8 text-center text-sm text-gray-500">
+        <h5>© 2025 Grand imperial coutour Handmade in Nigeria</h5>
+        <h6>developed by <a href="http://xenon-rgv.github.io/xenon_portfolio/">paul ukrakpo</a></h6>
+    </footer>
+
+    <div id="miniPopover" class="fixed right-6 bottom-6 bg-white rounded-xl shadow-lg p-4 w-80 hidden" role="dialog" aria-modal="true">
+        <div class="flex items-start gap-4">
+            <img id="popoverImg" src="outfit4.jpg" alt="" class="w-16 h-16 object-cover rounded-md">
+            <div class="flex-1">
+                <div id="popoverName" class="font-medium">Product</div>
+                <div id="popoverPrice" class="text-sm text-gray-500">₦0</div>
+                <div class="mt-3 flex gap-2">
+                    <button id="popoverContinue" class="flex-1 py-2 rounded-full bg-gray-100 text-sm">Continue</button>
+                    <button id="popoverWhats" class="flex-1 py-2 rounded-full bg-emerald-600 text-white text-sm">Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <aside id="cartDrawer" class="fixed top-0 right-0 w-full max-w-md h-full bg-white shadow-xl drawer">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex items-center justify-between">
+                <h4 class="text-lg font-semibold">Your Cart</h4>
+                <button id="closeCart" class="text-gray-500">Close</button>
+            </div>
+
+            <div id="cartItems" class="mt-6 space-y-4 overflow-auto flex-1">
+            </div>
+
+            <div class="mt-4 border-t pt-4">
+                <div class="flex justify-between items-center mb-3">
+                    <div class="text-sm text-gray-600">Subtotal</div>
+                    <div id="cartTotal" class="font-semibold">₦0</div>
+                </div>
+                <div class="flex gap-3">
+                    <button id="checkoutBtn" class="flex-1 py-3 rounded-full bg-gradient-to-r from-emerald-600 to-green-500 text-white">Checkout via WhatsApp</button>
+                    <button id="clearCart" class="py-3 px-3 rounded-full border">Clear</button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+ <script src="script.js"></script>
+</body>
+</html>
