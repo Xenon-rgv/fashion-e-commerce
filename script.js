@@ -254,10 +254,10 @@ function openWhatsAppCheckout() {
     alert("Your cart is empty");
     return;
   }
-  const phone = "2348123456789";
+  const phone = "2348100810030";
 
   let msg =
-    "Hello Abraka Fashion, I'd like to order the following items from your website:%0A";
+    "Hello Grand imperial couture, I'd like to order the following items from your website:%0A";
   cart.forEach((i) => {
     msg += `- ${i.qty} x ${i.name} (${formatN(i.price)})%0A`;
   });
