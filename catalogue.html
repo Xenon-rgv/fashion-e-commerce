@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>All Products — Grand Imperial Couture</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .drawer-open { transform: translateX(0) !important; }
+    .drawer { transform: translateX(100%); transition: transform 300ms ease; }
+    .fade-in { animation: fadeIn 220ms ease both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card-fade { animation: fadeIn 300ms ease both; }
+    .filter-btn.active { background: #059669; color: #fff; border-color: #059669; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 via-blue-100 to-blue-500 text-gray-900 min-h-screen">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40">
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between bg-white/5 backdrop-blur rounded-b-lg shadow">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-4">
+          <div class="w-10 h-10 bg-gradient-to-r from-emerald-600 to-green-500 rounded-full flex items-center justify-center text-white font-bold text-xl">GI</div>
+          <div>
+            <h1 class="text-lg font-semibold">Grand Imperial Couture</h1>
+            <p class="text-xs text-gray-500 -mt-1">Custom-made • Kaftan • Senator • Agbada</p>
+          </div>
+        </a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hidden sm:inline-flex items-center gap-1 text-sm text-gray-600 hover:text-emerald-700 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          Home
+        </a>
+        <button id="cartToggle" aria-label="Open cart" class="relative p-2 rounded-md hover:bg-gray-100">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 6m5-6v6m4-6v6m1 0h-6" />
+          </svg>
+          <span id="cartCount" class="absolute -top-1 -right-1 bg-emerald-600 text-white text-xs rounded-full px-1.5">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-emerald-900 via-green-800 to-teal-700"></div>
+    <!-- decorative pattern -->
+    <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%); background-size: 20px 20px;"></div>
+    <div class="relative max-w-6xl mx-auto px-6 py-20 md:py-28 flex flex-col md:flex-row items-center gap-10">
+      <div class="flex-1 text-white">
+        <span class="inline-block mb-3 text-xs font-semibold tracking-widest uppercase bg-white/20 px-3 py-1 rounded-full">Full Collection</span>
+        <h2 class="text-4xl md:text-5xl font-extrabold leading-tight drop-shadow">Find Your <br class="hidden md:block"/>Perfect Style</h2>
+        <p class="mt-4 text-white/85 text-lg max-w-lg">Browse our complete range of Kaftans, Senators and Agbadas. Every piece tailored with precision in Abraka.</p>
+        <div class="mt-6 flex flex-wrap gap-4 text-sm">
+          <div class="flex items-center gap-2 bg-white/15 px-4 py-2 rounded-full">
+            <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            Premium Fabric
+          </div>
+          <div class="flex items-center gap-2 bg-white/15 px-4 py-2 rounded-full">
+            <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            Custom Sizing
+          </div>
+          <div class="flex items-center gap-2 bg-white/15 px-4 py-2 rounded-full">
+            <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            WhatsApp Order
+          </div>
+        </div>
+      </div>
+      <!-- stat cards -->
+      <div class="flex-shrink-0 grid grid-cols-2 gap-4 w-full max-w-xs">
+        <div class="bg-white/15 backdrop-blur rounded-2xl p-5 text-white text-center">
+          <div class="text-3xl font-extrabold">15+</div>
+          <div class="text-xs text-white/70 mt-1">Styles</div>
+        </div>
+        <div class="bg-white/15 backdrop-blur rounded-2xl p-5 text-white text-center">
+          <div class="text-3xl font-extrabold">3</div>
+          <div class="text-xs text-white/70 mt-1">Categories</div>
+        </div>
+        <div class="bg-white/15 backdrop-blur rounded-2xl p-5 text-white text-center">
+          <div class="text-3xl font-extrabold">★ 4.9</div>
+          <div class="text-xs text-white/70 mt-1">Rating</div>
+        </div>
+        <div class="bg-emerald-500/80 backdrop-blur rounded-2xl p-5 text-white text-center">
+          <div class="text-3xl font-extrabold">Fast</div>
+          <div class="text-xs text-white/70 mt-1">Delivery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CATALOGUE -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+
+    <!-- Filter + Search bar -->
+    <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between mb-8">
+      <div class="flex flex-wrap gap-2">
+        <button class="filter-btn active px-4 py-2 rounded-full border border-gray-300 text-sm font-medium transition-colors" data-filter="all">All</button>
+        <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-sm font-medium bg-white hover:bg-gray-50 transition-colors" data-filter="kaftan">Kaftan</button>
+        <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-sm font-medium bg-white hover:bg-gray-50 transition-colors" data-filter="senator">Senator</button>
+        <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 text-sm font-medium bg-white hover:bg-gray-50 transition-colors" data-filter="agbada">Agbada</button>
+      </div>
+      <div class="relative w-full sm:w-64">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
+        <input id="searchInput" type="text" placeholder="Search products..." class="w-full pl-9 pr-4 py-2 rounded-full border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+      </div>
+    </div>
+
+    <!-- Results count -->
+    <p id="resultCount" class="text-sm text-gray-500 mb-6">Showing all 15 products</p>
+
+    <!-- Product Grid -->
+    <div id="catalogueGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+    <!-- Empty state -->
+    <div id="emptyState" class="hidden text-center py-24">
+      <svg class="mx-auto w-12 h-12 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <p class="text-gray-400 text-lg">No products found</p>
+      <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-emerald-600 text-white text-sm">Clear filters</button>
+    </div>
+
+  </main>
+
+  <!-- CTA banner -->
+  <section class="bg-gradient-to-r from-emerald-700 to-green-600 py-12 px-6 text-center text-white">
+    <h3 class="text-2xl font-bold mb-2">Want a custom order?</h3>
+    <p class="text-white/80 mb-6 max-w-md mx-auto">Get a perfectly tailored outfit made just for your measurements.</p>
+    <a href="https://wa.me/2348100810030" target="_blank" class="inline-block px-6 py-3 rounded-full bg-white text-emerald-700 font-semibold hover:bg-gray-100 transition-colors">Message us on WhatsApp</a>
+  </section>
+
+  <footer class="py-8 text-center text-sm text-gray-600 bg-white/50">
+    <p>© 2025 Grand Imperial Couture • Handmade in Nigeria</p>
+    <p class="mt-1">Developed by <a href="https://xenon-rgv.github.io/xenon_portfolio/" class="text-emerald-600 hover:underline">Paul Ukrakpo</a></p>
+  </footer>
+
+  <!-- Mini Popover -->
+  <div id="miniPopover" class="fixed right-6 bottom-6 bg-white rounded-xl shadow-lg p-4 w-80 hidden z-50 fade-in">
+    <div class="flex items-start gap-4">
+      <img id="popoverImg" src="" alt="" class="w-16 h-16 object-cover rounded-md">
+      <div class="flex-1">
+        <div id="popoverName" class="font-medium">Product</div>
+        <div id="popoverPrice" class="text-sm text-gray-500">₦0</div>
+        <div class="mt-3 flex gap-2">
+          <button id="popoverContinue" class="flex-1 py-2 rounded-full bg-gray-100 text-sm hover:bg-gray-200">Continue</button>
+          <button id="popoverWhats" class="flex-1 py-2 rounded-full bg-emerald-600 text-white text-sm hover:bg-emerald-700">Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="fixed top-0 right-0 w-full max-w-md h-full bg-white shadow-xl drawer z-50">
+    <div class="p-6 h-full flex flex-col">
+      <div class="flex items-center justify-between">
+        <h4 class="text-lg font-semibold">Your Cart</h4>
+        <button id="closeCart" class="text-gray-500 hover:text-gray-700">Close</button>
+      </div>
+      <div id="cartItems" class="mt-6 space-y-4 overflow-auto flex-1"></div>
+      <div class="mt-4 border-t pt-4">
+        <div class="flex justify-between items-center mb-3">
+          <div class="text-sm text-gray-600">Subtotal</div>
+          <div id="cartTotal" class="font-semibold">₦0</div>
+        </div>
+        <div class="flex gap-3">
+          <button id="checkoutBtn" class="flex-1 py-3 rounded-full bg-gradient-to-r from-emerald-600 to-green-500 text-white">Checkout via WhatsApp</button>
+          <button id="clearCart" class="py-3 px-3 rounded-full border">Clear</button>
+        </div>
+      </div>
+    </div>
+
+  <script>
+    const ALL_PRODUCTS = [
+      { id: "Jonkoso",       name: "Jonkoso",       price: 50000, stock: 45, status: "trending", category: "kaftan",   img: "/img/outfit6.jpeg" },
+      { id: "senator-prem",     name: "Premium Senator",     price: 35000, stock: 30, status: "low",      category: "senator",  img: "/img/outfit5.jpg" },
+      { id: "royal-agbada",     name: "Royal Agbada",        price: 55000, stock: 20, status: "low",      category: "agbada",   img: "/img/outfit4.jpg" },
+      { id: "casual-kaftan",    name: "Casual Kaftan",       price: 20000, stock: 50, category: "kaftan",   img: "/img/outfit3.jpg" },
+      { id: "classic-senator",  name: "Classic Senator",     price: 27000, stock: 35, category: "senator",  img: "/img/outfit2.jpg" },
+      { id: "premium-agbada",   name: "Premium Agbada",      price: 48000, stock: 25, category: "agbada",   img: "/img/outfit1.jpg" },
+      { id: "embroid-kaftan",   name: "Embroidered Kaftan",  price: 32000, stock: 18, status: "low",      category: "kaftan",   img: "/img/outfit6.jpeg" },
+      { id: "slim-senator",     name: "Slim Fit Senator",    price: 30000, stock: 40, category: "senator",  img: "/img/outfit5.jpg" },
+      { id: "grand-agbada",     name: "Grand Agbada Set",    price: 65000, stock: 12, status: "low",      category: "agbada",   img: "/img/outfit4.jpg" },
+      { id: "linen-kaftan",     name: "Linen Kaftan",        price: 22000, stock: 60, category: "kaftan",   img: "/img/outfit3.jpg" },
+      { id: "double-senator",   name: "Double Breasted Senator", price: 38000, stock: 20, category: "senator", img: "/img/outfit2.jpg" },
+      { id: "royal-set",        name: "Royal 3-Piece Set",   price: 72000, stock: 8,  status: "low",      category: "agbada",   img: "/img/outfit1.jpg" },
+      { id: "striped-kaftan",   name: "Striped Kaftan",      price: 24000, stock: 55, category: "kaftan",   img: "/img/outfit6.jpeg" },
+      { id: "aso-oke-senator",  name: "Aso-oke Senator",     price: 42000, stock: 15, status: "low",      category: "senator",  img: "/img/outfit5.jpg" },
+      { id: "full-embroid",     name: "Full Embroidery Agbada", price: 80000, stock: 5, status: "low",   category: "agbada",   img: "/img/outfit4.jpg" },
+    ];
+
+    const CART_KEY = "abraka_cart_v1";
+    let cart = JSON.parse(sessionStorage.getItem(CART_KEY) || "[]");
+    const formatN = n => "₦" + n.toLocaleString();
+    const saveCart = () => sessionStorage.setItem(CART_KEY, JSON.stringify(cart));
+
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    // ── Render grid ──────────────────────────────────────────────
+    function filteredProducts() {
+      return ALL_PRODUCTS.filter(p => {
+        const matchCat = activeFilter === "all" || p.category === activeFilter;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("catalogueGrid");
+      const empty = document.getElementById("emptyState");
+      const count = document.getElementById("resultCount");
+      const products = filteredProducts();
+
+      grid.innerHTML = "";
+      count.textContent = `Showing ${products.length} product${products.length !== 1 ? "s" : ""}`;
+
+      if (products.length === 0) {
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      products.forEach(p => {
+        const statusBadge = p.status === "low"
+          ? `<span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-semibold px-2 py-0.5 rounded-full">Almost gone</span>`
+          : p.status === "trending"
+          ? `<span class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-semibold px-2 py-0.5 rounded-full">Trending</span>`
+          : "";
+
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-shadow card-fade";
+        card.innerHTML = `
+          <div class="relative overflow-hidden">
+            <img src="${p.img}" alt="${p.name}" class="w-full h-64 object-cover hover:scale-105 transition-transform duration-500">
+            ${statusBadge}
+            <span class="absolute top-3 right-3 bg-white/90 text-gray-700 text-xs px-2 py-0.5 rounded-full capitalize">${p.category}</span>
+          </div>
+          <div class="p-5">
+            <h4 class="font-semibold text-gray-900 text-base">${p.name}</h4>
+            <div class="flex gap-2 mt-1 mb-3">
+              <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-lg">Custom</span>
+              <span class="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-lg">Premium</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <span class="text-xl font-bold text-gray-900">${formatN(p.price)}</span>
+              <span class="text-xs text-gray-400">${p.stock} in stock</span>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button class="addBtn flex-1 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 text-white text-sm font-medium hover:opacity-90 transition-opacity" data-id="${p.id}">Add to cart</button>
+              <a href="https://wa.me/2348100810030?text=Hi, I'm interested in the ${encodeURIComponent(p.name)}" target="_blank"
+                 class="p-2.5 rounded-full border border-gray-300 hover:bg-gray-50 transition-colors flex items-center justify-center" title="Order via WhatsApp">
+                <svg class="w-4 h-4 text-emerald-600" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              </a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function resetFilters() {
+      activeFilter = "all";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.filter === "all");
+        if (!b.classList.contains("active")) b.classList.add("bg-white");
+      });
+      renderGrid();
+    }
+
+    // ── Cart logic ────────────────────────────────────────────────
+    const cartCountEl   = document.getElementById("cartCount");
+    const cartDrawer    = document.getElementById("cartDrawer");
+    const cartItemsEl   = document.getElementById("cartItems");
+    const cartTotalEl   = document.getElementById("cartTotal");
+
+    function updateCartCount() {
+      cartCountEl.textContent = cart.reduce((s, it) => s + it.qty, 0);
+    }
+
+    function renderCartItems() {
+      cartItemsEl.innerHTML = "";
+      if (!cart.length) {
+        cartItemsEl.innerHTML = '<div class="text-gray-500 text-sm">Your cart is empty.</div>';
+        cartTotalEl.textContent = formatN(0);
+        return;
+      }
+      cart.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "flex items-center gap-4 bg-white p-3 rounded-lg shadow-sm";
+        div.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" class="w-16 h-16 object-cover rounded-md flex-shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="font-medium text-sm truncate">${item.name}</div>
+            <div class="text-xs text-gray-500">${formatN(item.price)} each</div>
+            <div class="mt-2 flex items-center gap-2">
+              <button class="cart-decrease text-sm px-2 py-1 rounded-md border" data-id="${item.id}">-</button>
+              <div class="text-sm font-medium">${item.qty}</div>
+              <button class="cart-increase text-sm px-2 py-1 rounded-md border" data-id="${item.id}">+</button>
+            </div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="text-sm font-medium">${formatN(item.price * item.qty)}</div>
+            <button class="remove text-xs text-red-500 mt-2" data-id="${item.id}">Remove</button>
+          </div>
+        `;
+        cartItemsEl.appendChild(div);
+      });
+      cartTotalEl.textContent = formatN(cart.reduce((s, it) => s + it.price * it.qty, 0));
+    }
+
+    function addToCart(productId) {
+      const product = ALL_PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      const idx = cart.findIndex(i => i.id === productId);
+      if (idx > -1) { cart[idx].qty++; } else { cart.push({ ...product, qty: 1 }); }
+      saveCart();
+      updateCartCount();
+      renderCartItems();
+      showMiniPopover(product);
+    }
+
+    function showMiniPopover(product) {
+      document.getElementById("popoverImg").src = product.img;
+      document.getElementById("popoverName").textContent = product.name;
+      document.getElementById("popoverPrice").textContent = formatN(product.price);
+      const pop = document.getElementById("miniPopover");
+      pop.classList.remove("hidden");
+      clearTimeout(window._miniHide);
+      window._miniHide = setTimeout(() => pop.classList.add("hidden"), 6000);
+    }
+
+    function openWhatsAppCheckout() {
+      if (!cart.length) { alert("Your cart is empty"); return; }
+      let msg = "Hello Grand Imperial Couture! I'd like to order:%0A%0A";
+      cart.forEach(i => { msg += `${i.qty}x ${i.name} - ${formatN(i.price * i.qty)}%0A`; });
+      msg += `%0ATotal: ${formatN(cart.reduce((s, i) => s + i.price * i.qty, 0))}`;
+      window.open(`https://wa.me/2348100810030?text=${msg}`, "_blank");
+    }
+
+    // ── Event delegation ──────────────────────────────────────────
+    document.addEventListener("click", e => {
+      if (e.target.closest(".addBtn")) {
+        addToCart(e.target.closest(".addBtn").dataset.id);
+      } else if (e.target.closest(".cart-increase")) {
+        const item = cart.find(i => i.id === e.target.closest(".cart-increase").dataset.id);
+        if (item) { item.qty++; saveCart(); renderCartItems(); updateCartCount(); }
+      } else if (e.target.closest(".cart-decrease")) {
+        const item = cart.find(i => i.id === e.target.closest(".cart-decrease").dataset.id);
+        if (item && item.qty > 1) { item.qty--; saveCart(); renderCartItems(); updateCartCount(); }
+      } else if (e.target.closest(".remove")) {
+        cart = cart.filter(i => i.id !== e.target.closest(".remove").dataset.id);
+        saveCart(); renderCartItems(); updateCartCount();
+      } else if (e.target.closest(".filter-btn")) {
+        const btn = e.target.closest(".filter-btn");
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("active");
+          b.classList.add("bg-white");
+        });
+        btn.classList.add("active");
+        btn.classList.remove("bg-white");
+        renderGrid();
+      }
+    });
+
+    document.getElementById("cartToggle").addEventListener("click", () => cartDrawer.classList.add("drawer-open"));
+    document.getElementById("closeCart").addEventListener("click", () => cartDrawer.classList.remove("drawer-open"));
+    document.getElementById("checkoutBtn").addEventListener("click", openWhatsAppCheckout);
+    document.getElementById("clearCart").addEventListener("click", () => {
+      cart = []; saveCart(); renderCartItems(); updateCartCount();
+    });
+    document.getElementById("popoverContinue").addEventListener("click", () => document.getElementById("miniPopover").classList.add("hidden"));
+    document.getElementById("popoverWhats").addEventListener("click", () => {
+      document.getElementById("miniPopover").classList.add("hidden");
+      openWhatsAppCheckout();
+    });
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    // ── Init ──────────────────────────────────────────────────────
+    renderGrid();
+    updateCartCount();
+    renderCartItems();
+  </script>
+</body>
+</html>
