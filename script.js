@@ -1,10 +1,10 @@
 const PRODUCTS = [
-            { id: "lux-kaftan", name: "Luxury Kaftan", price: 28000, stock: 45, status: "trending", img: "/img/outfit6.jpeg" },
-            { id: "senator-prem", name: "Premium Senator", price: 35000, stock: 30, status: "low", img: "/img/outfit5.jpg" },
-            { id: "royal-agbada", name: "Royal Agbada", price: 55000, stock: 20, status: "low", img: "/img/outfit4.jpg" },
-            { id: "casual-kaftan", name: "Casual Kaftan", price: 20000, stock: 50, img: "/img/outfit3.jpg" },
-            { id: "classic-senator", name: "Classic Senator", price: 27000, stock: 35, img: "/img/outfit2.jpg" },
-            { id: "premium-agbada", name: "Premium Agbada", price: 48000, stock: 25, img: "/img/outfit1.jpg" },
+            { id: "lux-kaftan", name: "Luxury Kaftan", price: 28000, stock: 45, status: "trending", img: "outfit6.jpeg" },
+            { id: "senator-prem", name: "Premium Senator", price: 35000, stock: 30, status: "low", img: "outfit5.jpg" },
+            { id: "royal-agbada", name: "Royal Agbada", price: 55000, stock: 20, status: "low", img: "outfit4.jpg" },
+            { id: "casual-kaftan", name: "Casual Kaftan", price: 20000, stock: 50, img: "outfit3.jpg" },
+            { id: "classic-senator", name: "Classic Senator", price: 27000, stock: 35, img: "outfit2.jpg" },
+            { id: "premium-agbada", name: "Premium Agbada", price: 48000, stock: 25, img: "outfit1.jpg" },
         ];
 
         const CART_KEY = "abraka_cart_v1";
